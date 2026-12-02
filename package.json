@@ -1,0 +1,24 @@
+{
+  "name": "js-playground",
+  "version": "1.0.0",
+  "description": "Practice repo for my return-to-code roadmap: JavaScript deep dive, TypeScript, and interview exercises.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chenbezalel/js-playground.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/chenbezalel/js-playground/issues"
+  },
+  "homepage": "https://github.com/chenbezalel/js-playground#readme",
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}
