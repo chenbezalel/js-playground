@@ -28,6 +28,7 @@
 - [TypeScript ולמה משתמשים בו](#typescript)
 - [type מול interface](#type-vs-interface)
 - [Generics](#generics)
+- [unknown מול any, ו־narrowing](#unknown-vs-any)
 
 **AI**
 - [LLM ו-Agent](#llm-agent)
@@ -1133,5 +1134,36 @@ function promiseAll<T>(items: (T | Promise<T>)[]): Promise<T[]> { /* ... */ }
 
 **תשובה לראיון (מהמילים שלי, 2026-12-23):**
 > ‏generics זה כשפונקציה או טיפוס מקבלים פרמטר של טיפוס, למשל `T`, שיכול להיות אחר בכל שימוש. בפועל זה אומר שאפשר להשתמש באותו `T` גם במה שהפונקציה מקבלת וגם במה שהיא מחזירה, והיא זוכרת את הטיפוס. למשל, פונקציה שמחזירה את האיבר האחרון במערך: אם העברתי מערך של מספרים, ‏TypeScript יודע שחוזר מספר או `undefined`. זה חשוב כי עם `any` לא הייתה שגיאה בבדיקה, והקוד היה קורס רק בזמן ריצה. עם `T` השגיאה מופיעה עוד לפני שהקוד רץ.
+
+---
+
+<a id="unknown-vs-any"></a>
+## unknown מול any, ו־narrowing
+
+**הגדרה:** שניהם מתארים ערך שלא יודעים מה הטיפוס שלו. ‏`any` אומר ל־`tsc` "אל תבדוק". ‏`unknown` אומר "אל תיתן לי להשתמש בזה עד שאבדוק". הבדיקה בקוד שמצמצמת את האפשרויות נקראת **narrowing**.
+
+**דוגמה:**
+
+</div>
+
+```ts
+function shoutAny(value: any) {
+  return value.toUpperCase(); // tsc is silent, a number crashes at runtime
+}
+
+function shoutUnknown(value: unknown): string {
+  if (typeof value === 'string') {
+    return value.toUpperCase(); // narrowed: value is string here
+  }
+  return 'not text';
+}
+```
+
+<div dir="rtl">
+
+**למה זה חשוב:** מידע שמגיע מבחוץ, למשל משרת, יכול להגיע במבנה אחר ממה שציפינו. ‏`response.json()` מחזיר `any`, ולכן `tsc` לא יזהיר. עם `unknown` חייבים לבדוק קודם.
+
+**תשובה לראיון (מהמילים שלי, 2026-12-23):**
+> ‏`any` אומר שזה יכול להיות כל דבר, ואז `tsc` לא בודק, ואם יש טעות הקוד יקרוס בזמן ריצה. עם `unknown` הסוג לא ידוע, ו־`tsc` לא נותן להשתמש בערך עד שמוסיפים תנאי, narrowing. למשל, ציפיתי לקבל מהשרת מערך של ארוחות, וקיבלתי אובייקט של שגיאה. עם `any`, הקריאה ל־`map` תקרוס, ו־`tsc` לא התריע. עם `unknown` הוא יתריע, כי לא בדקתי שזה מערך. לכן למידע מהשרת אני מעדיפה `unknown`.
 
 </div>
