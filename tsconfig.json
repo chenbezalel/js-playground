@@ -1,0 +1,13 @@
+{
+  // TypeScript settings for this repo.
+  // Check all week-03 files: npx.cmd tsc
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true,
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM"],
+    // Every file is its own module, so two files can both have `wait` or `checks`.
+    "moduleDetection": "force"
+  },
+  "include": ["week-03/**/*.ts"]
+}

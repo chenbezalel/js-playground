@@ -4,7 +4,7 @@
 //   node week-03/02-ts-first-look.ts
 //
 // Check it (the TypeScript compiler reads the types and reports errors):
-//   npx tsc --noEmit --strict week-03/02-ts-first-look.ts
+//   npx.cmd tsc   (settings in tsconfig.json, checks all week-03 files)
 
 // Example 1: a type annotation on parameters
 function addStars(a: number, b: number) {

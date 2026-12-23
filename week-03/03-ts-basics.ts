@@ -1,7 +1,7 @@
 // TypeScript basics, with a small library app.
 //
 // Run:   node week-03/03-ts-basics.ts
-// Check: npx.cmd tsc --noEmit --strict week-03/03-ts-basics.ts
+// Check: npx.cmd tsc   (settings in tsconfig.json, checks all week-03 files)
 //
 // Try it: remove the "//" from a line marked "TRY", run the check, read the error.
 

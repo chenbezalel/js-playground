@@ -27,6 +27,7 @@
 **TypeScript**
 - [TypeScript ולמה משתמשים בו](#typescript)
 - [type מול interface](#type-vs-interface)
+- [Generics](#generics)
 
 **AI**
 - [LLM ו-Agent](#llm-agent)
@@ -1085,6 +1086,52 @@ type Status = 'available' | 'borrowed' | 'lost'; // only type can do this
 
 **למה זה חשוב:** שואלים את זה הרבה בראיונות. תשובה טובה: לאובייקטים שניהם עובדים, ‏`type` נדרש לאיחודים, והעיקר לבחור כלל אחד ולהיות עקביים בפרויקט.
 
-**תשובה לראיון:** עוד לא תרגלנו. נכתוב אותה במילים שלי במפגש הבא.
+**תשובה לראיון (מהמילים שלי, 2026-12-02):**
+"שתיהן דרכים לתת שם לטיפוס. ‏`interface` מתאים לאובייקטים, ואפשר להרחיב אותו עם `extends`. ‏`type` מתאים גם לאובייקטים, אבל גם לסוגים אחרים, כמו literal types ו־union. למשל, טיפוס `Status` שיש לו שלוש אפשרויות של מחרוזות: `'available' | 'borrowed' | 'lost'`. בפרויקט הייתי בוחרת כלל אחד לכל הצוות: ‏`interface` לאובייקטים, ‏`type` לכל השאר. זה חשוב בשביל אחידות: כשכולם כותבים באותה דרך, קל יותר לקרוא קוד של אחרים ולעשות code review."
+
+---
+
+<a id="generics"></a>
+## Generics
+
+**הגדרה:** פרמטר של טיפוס (type parameter), למשל `T`, שיכול להיות אחר בכל שימוש. מקשר בין מה שהפונקציה מקבלת לבין מה שהיא מחזירה.
+
+**דוגמה:**
+
+</div>
+
+```ts
+// any: the information is lost
+function lastAny(items: any[]): any {
+  return items[items.length - 1];
+}
+lastAny([3, 5]).toUpperCase(); // tsc is silent, crashes at runtime
+
+// generics: T remembers the type
+function last<T>(items: T[]): T | undefined {
+  return items[items.length - 1];
+}
+const stars = last([3, 5]); // number | undefined
+
+// T = the whole list of arguments (a tuple), so it must be an array
+function throttle<T extends unknown[]>(fn: (...args: T) => void, delay: number) { /* ... */ }
+
+// T = the type of one result
+function promiseAll<T>(items: (T | Promise<T>)[]): Promise<T[]> { /* ... */ }
+```
+
+<div dir="rtl">
+
+**למה זה חשוב:**
+- **מול `any`:** ‏`any` מכבה את הבדיקה, והטעות מתגלה רק בזמן ריצה. עם `T` הטיפוס נשמר, ו־`tsc` מוצא אותה קודם.
+- **פונקציה אחת להרבה טיפוסים:** לא צריך לכתוב גרסה למספרים וגרסה למחרוזות.
+
+**שימי לב:**
+- בתוך `< >` רק נותנים שם (ואולי תנאי עם `extends`). משתמשים בשם אחר כך, בפרמטרים ובטיפוס ההחזרה.
+- ההבדל בין `Promise<T>[]` (הרבה קופסאות) לבין `Promise<T[]>` (קופסה אחת ובתוכה מערך).
+- גם כש־`tsc` שותק הטיפוס יכול להיות לא מדויק. ‏`items: T[]` ב־`promiseAll` עבר בלי שגיאה, אבל `T` היה `Promise<number>` ולא `number`.
+
+**תשובה לראיון (מהמילים שלי, 2026-12-23):**
+> ‏generics זה כשפונקציה או טיפוס מקבלים פרמטר של טיפוס, למשל `T`, שיכול להיות אחר בכל שימוש. בפועל זה אומר שאפשר להשתמש באותו `T` גם במה שהפונקציה מקבלת וגם במה שהיא מחזירה, והיא זוכרת את הטיפוס. למשל, פונקציה שמחזירה את האיבר האחרון במערך: אם העברתי מערך של מספרים, ‏TypeScript יודע שחוזר מספר או `undefined`. זה חשוב כי עם `any` לא הייתה שגיאה בבדיקה, והקוד היה קורס רק בזמן ריצה. עם `T` השגיאה מופיעה עוד לפני שהקוד רץ.
 
 </div>
