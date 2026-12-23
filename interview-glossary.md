@@ -29,6 +29,7 @@
 - [type מול interface](#type-vs-interface)
 - [Generics](#generics)
 - [unknown מול any, ו־narrowing](#unknown-vs-any)
+- [Utility types](#utility-types)
 
 **AI**
 - [LLM ו-Agent](#llm-agent)
@@ -1165,5 +1166,32 @@ function shoutUnknown(value: unknown): string {
 
 **תשובה לראיון (מהמילים שלי, 2026-12-23):**
 > ‏`any` אומר שזה יכול להיות כל דבר, ואז `tsc` לא בודק, ואם יש טעות הקוד יקרוס בזמן ריצה. עם `unknown` הסוג לא ידוע, ו־`tsc` לא נותן להשתמש בערך עד שמוסיפים תנאי, narrowing. למשל, ציפיתי לקבל מהשרת מערך של ארוחות, וקיבלתי אובייקט של שגיאה. עם `any`, הקריאה ל־`map` תקרוס, ו־`tsc` לא התריע. עם `unknown` הוא יתריע, כי לא בדקתי שזה מערך. לכן למידע מהשרת אני מעדיפה `unknown`.
+
+---
+
+<a id="utility-types"></a>
+## Utility types
+
+**הגדרה:** טיפוסים גנריים מוכנים של TypeScript, שבונים טיפוס חדש מטיפוס קיים, בלי להעתיק שדות.
+
+**דוגמה:**
+
+</div>
+
+```ts
+interface Food { id: number; name: string; isFree: boolean; isSoftDeleted: boolean }
+
+type NewFood = Omit<Food, 'id' | 'isSoftDeleted'>; // everything except these
+type FoodName = Pick<Food, 'id' | 'name'>;         // only these
+type FoodUpdate = Partial<NewFood>;                // every field is optional
+```
+
+<div dir="rtl">
+
+**למה זה חשוב:** ‏single source of truth. שדה חדש ב־`Food` מופיע לבד בכל הטיפוסים שנבנו ממנו.
+
+**שימי לב:** הם קיימים רק ב־`tsc` ונמחקים בזמן ריצה, ולכן השרת חייב לבדוק את המידע בעצמו.
+
+**תשובה לראיון:** עוד לא תרגלנו.
 
 </div>
