@@ -39,7 +39,7 @@ interface Food {
   isFree: boolean;
   category: FoodCategory;
   nutritionalValues: NutritionalPer100;
-  serving: Serving[];
+  servings: Serving[];
   isSoftDeleted: boolean;
 }
 
@@ -62,7 +62,7 @@ type PublicUser = Omit<User, 'passwordHash'>;
 interface MealItem {
   id: number;
   foodId: number;
-  unit: number;
+  unit: ServingUnit;
   amount: number;
   starsSnapshot?: number;
 }
